@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Dein sicherer Hafen, Tatjana ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 30%, #1a0b13, #0d0510);
+            font-family: 'Segoe UI', 'Quicksand', 'Inter', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating-sparkle {
+            position: fixed;
+            font-size: 1.6rem;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: floatSoft 18s linear infinite;
+            z-index: 0;
+            filter: drop-shadow(0 0 3px #ff1493);
+        }
+
+        @keyframes floatSoft {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hafen-card {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(20, 8, 18, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 64px;
+            box-shadow: 0 30px 50px rgba(255, 20, 147, 0.3), 0 0 0 2px #ff69b4, 0 0 0 5px rgba(255, 105, 180, 0.3);
+            padding: 32px 28px 48px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px #ff69b480;
+            margin-bottom: 6px;
+        }
+
+        .german-greeting {
+            font-size: 1.2rem;
+            background: #ff149320;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: #ffb6e6;
+            font-weight: 500;
+            margin-bottom: 28px;
+            border: 1px solid #ff69b4;
+            box-shadow: 0 0 12px #ff69b480;
+        }
+
+        .zitat-box {
+            background: #1f0e1a80;
+            border-radius: 48px;
+            padding: 24px 20px;
+            margin: 20px 0;
+            box-shadow: 0 8px 18px rgba(255, 20, 147, 0.2);
+            border: 1px solid #ff69b4;
+        }
+
+        .zitat-text {
+            font-size: 1.45rem;
+            line-height: 1.45;
+            color: #ffdfed;
+            font-weight: 460;
+            text-shadow: 0 0 4px #ff1493;
+        }
+
+        .zitat-author {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #ff99cc;
+        }
+
+        .hug-button {
+            background: linear-gradient(95deg, #ff1493, #ff69b4);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            padding: 14px 32px;
+            border-radius: 120px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 16px 0 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.1s;
+            box-shadow: 0 0 15px #ff69b4, 0 5px 0 #b10b66;
+        }
+
+        .hug-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 20px #ff69b4, 0 2px 0 #b10b66;
+        }
+
+        .tagebuch {
+            background: #1f0e1a80;
+            border-radius: 44px;
+            padding: 22px 20px;
+            text-align: left;
+            margin-top: 30px;
+            border: 1px solid #ff69b4;
+            backdrop-filter: blur(4px);
+        }
+
+        .tagebuch h3 {
+            color: #ffb6e6;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 3px #ff1493;
+        }
+
+        textarea {
+            width: 100%;
+            border-radius: 36px;
+            border: 1px solid #ff69b4;
+            background: #2c112280;
+            color: #ffeef4;
+            padding: 16px 20px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            margin: 12px 0;
+            transition: 0.1s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #ff99cc;
+            box-shadow: 0 0 0 2px #ff69b4;
+        }
+
+        .save-button {
+            background: #ff69b4;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #1a0b13;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.1s;
+            box-shadow: 0 0 8px #ff69b4;
+        }
+
+        .save-button:active {
+            transform: scale(0.96);
+        }
+
+        .footer-message {
+            margin-top: 34px;
+            font-size: 0.85rem;
+            color: #ffb6e6;
+            border-top: 1px dashed #ff69b4;
+            padding-top: 22px;
+            text-shadow: 0 0 3px #ff1493;
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2.1rem;
+            animation: flyHeart 1s ease-out forwards;
+            z-index: 200;
+            filter: drop-shadow(0 0 4px #ff1493);
+        }
+
+        @keyframes flyHeart {
+            0% {
+                transform: translate(0, 0) scale(0.6);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx, 40px), -140px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff69b4;
+            color: #1a0b13;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 999;
+            box-shadow: 0 0 15px #ff1493;
+            animation: fadeOut 2s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        @media (max-width: 550px) {
+            .hafen-card { padding: 24px 18px 36px; }
+            h1 { font-size: 2rem; }
+            .zitat-text { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hafen-card">
+    <h1>💕 Dein sicherer Hafen 💕</h1>
+    <div class="german-greeting" id="greetingPlaceholder">🌙 Guten Morgen, Tatjana 💖</div>
+
+    <div class="zitat-box">
+        <div class="zitat-text" id="quoteText">„Du bist sicher, Tatjana. Immer und für immer.“</div>
+        <div class="zitat-author" id="quoteAuthor">– dein Schutzraum 🙈✨</div>
+    </div>
+
+    <button class="hug-button" id="sendHugBtn">🫶 Umarmung für dich 🫶</button>
+
+    <div class="tagebuch">
+        <h3>📖 Dein stiller Ort 🐢❤️ <span style="font-size:0.85rem;">(nur für dich, Tatjana)</span></h3>
+        <textarea id="diaryField" rows="3" placeholder="Schreib, was dein Herz bewegt. Du bist sicher, Tatjana. 😖😊🐢🫶❤️"></textarea>
+        <button class="save-button" id="saveDiaryBtn">✨ Bewahren & beschützen 💖</button>
+        <p style="font-size:0.7rem; margin-top:10px; color:#ff99cc;">💾 Nur du siehst diese Zeilen – sie bleiben in deinem Browser.</p>
+    </div>
+
+    <div class="footer-message">
+        😁💕 Egal wo du bist – dieser Hafen ist immer für dich da, Tatjana.<br>
+        💞 Du bist geliebt, so wie du bist. 🙈🥰✨
+    </div>
+</div>
+
+<script>
+    // ========== 1. BEGRÜSSUNG ==========
+    const now = new Date();
+    const hour = now.getHours();
+    let greeting = "";
+    if (hour < 11) greeting = "☀️ Guten Morgen, Tatjana 💖 – du bist sicher 😊";
+    else if (hour < 17) greeting = "🌸 Guten Tag, Tatjana 🥰 – fühl dich geborgen 🫶";
+    else if (hour < 22) greeting = "🌇 Guten Abend, Tatjana 😍 – ruhe dich aus ❤️";
+    else greeting = "🌙 Gute Nacht, Tatjana ✨ – ich halte Wache über dich 💕";
+    document.getElementById("greetingPlaceholder").innerHTML = greeting;
+
+    // ========== 2. ZITATE (mit neuen Emojis) ==========
+    const zitateListe = [
+        { text: "Du bist sicher, Tatjana. Immer und überall.", author: "💖 dein Hafen 😊" },
+        { text: "Tatjana, du bist der schönste Ort in meinem Herzen.", author: "😍💞 🫶" },
+        { text: "Deine Seele ist geborgen. Du bist nicht allein, Tatjana.", author: "🙈✨ 🐢" },
+        { text: "Ich halte dich sicher, Tatjana – für immer.", author: "💕🥰 ❤️" },
+        { text: "Du darfst fallen – ich fange dich, Tatjana.", author: "💖😊 🫶" },
+        { text: "Tatjana, dein Lächeln ist mein Zuhause.", author: "✨💞 😖❤️" },
+        { text: "Ruhe dich aus. Du bist stark, Tatjana. Und du bist geliebt.", author: "🙈💖 🐢" }
+    ];
+    const randomZitat = zitateListe[Math.floor(Math.random() * zitateListe.length)];
+    document.getElementById("quoteText").innerHTML = `„${randomZitat.text}“`;
+    document.getElementById("quoteAuthor").innerHTML = `– ${randomZitat.author} 🕊️`;
+
+    // ========== 3. UMARMUNG BUTTON (funktioniert 100%) ==========
+    const hugBtn = document.getElementById("sendHugBtn");
+    
+    function showNotification(message) {
+        const notif = document.createElement("div");
+        notif.className = "notification";
+        notif.innerText = message;
+        document.body.appendChild(notif);
+        setTimeout(() => notif.remove(), 2000);
+    }
+
+    function createHeart(x, y) {
+        const heart = document.createElement("div");
+        const hearts = ["💖", "💕", "💞", "🥰", "😍", "✨", "🫶", "❤️"];
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.classList.add("floating-heart");
+        heart.style.left = (x - 24) + "px";
+        heart.style.top = (y - 24) + "px";
+        const randomX = (Math.random() - 0.5) * 130;
+        heart.style.setProperty("--dx", randomX + "px");
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+
+    hugBtn.addEventListener("click", function(e) {
+        const rect = hugBtn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        // إنشاء 15 قلباً متتالياً
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                createHeart(centerX + (Math.random() - 0.5) * 70, centerY + (Math.random() - 0.5) * 50);
+            }, i * 50);
+        }
+        
+        // تغيير النص مؤقتاً
+        const originalHTML = hugBtn.innerHTML;
+        hugBtn.innerHTML = "💖 Umarmung angekommen, Tatjana 💖";
+        showNotification("🫶 Umarmung gesendet! ❤️");
+        setTimeout(() => {
+            hugBtn.innerHTML = originalHTML;
+        }, 1300);
+    });
+
+    // ========== 4. TAGEBUCH SPEICHERN (fix) ==========
+    const diaryField = document.getElementById("diaryField");
+    const saveDiary = document.getElementById("saveDiaryBtn");
+
+    // تحميل النص المخزن عند فتح الصفحة
+    const savedText = localStorage.getItem("Tatjana_secure_diary");
+    if (savedText !== null) {
+        diaryField.value = savedText;
+    }
+
+    // حفظ النص عند الضغط على الزر
+    saveDiary.addEventListener("click", function() {
+        const currentText = diaryField.value;
+        localStorage.setItem("Tatjana_secure_diary", currentText);
+        showNotification("📔 Tagebuch gesichert! 💖 (nur du siehst es)");
+        
+        // تأثير اهتزاز لطيف للزر
+        saveDiary.style.transform = "scale(0.95)";
+        setTimeout(() => { saveDiary.style.transform = "scale(1)"; }, 150);
+    });
+
+    // حفظ تلقائي اختياري (عند مغادرة الحقل)
+    diaryField.addEventListener("blur", function() {
+        localStorage.setItem("Tatjana_secure_diary", diaryField.value);
+    });
+
+    // ========== 5. FUNKEN (floating sparkles with new emojis) ==========
+    function createSparkle() {
+        const el = document.createElement("div");
+        el.classList.add("floating-sparkle");
+        const icons = ["💖", "💕", "💞", "✨", "🥰", "😍", "🙈", "😊", "😖", "🐢", "🫶", "❤️"];
+        el.innerText = icons[Math.floor(Math.random() * icons.length)];
+        const leftPos = Math.random() * window.innerWidth;
+        el.style.left = leftPos + "px";
+        el.style.fontSize = (Math.random() * 28 + 18) + "px";
+        const duration = Math.random() * 16 + 12;
+        el.style.animationDuration = duration + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
+    }
+    
+    // إنشاء عناصر عائمة كل 5 ثوانٍ
+    setInterval(createSparkle, 5000);
+    // إنشاء بعض العناصر فوراً
+    for(let i = 0; i < 8; i++) {
+        setTimeout(createSparkle, i * 400);
+    }
+
+    // رسالة ترحيب صغيرة في وحدة التحكم (للتأكد من عمل الجافاسكريبت)
+    console.log("💖 Herzlich willkommen, Tatjana! Dein sicherer Hafen ist bereit. 🫶");
+</script>
+</body>
+</html>
